@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketchora | Learn to Draw: Shapes, Light and Shadow, Perspective and Daily Sketch Habits</title>
+<meta name="description" content="Sketchora is an independent reading space about drawing for beginners: how to see simple shapes, shade a form, understand perspective and build a relaxed daily sketching habit.">
+
+<!-- Google AdSense / Google Ads script: paste your site code here (inside head) -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{--ink:#26282E;--blue:#4C7FD6;--blue-d:#3562B3;--blush:#F4B6C2;--paper:#FBFAF6;--white:#fff;--text:#2D3037;--muted:#64676F;--line:#E4E2DA;--r:14px;--hand:'Caveat',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Urbanist',system-ui,sans-serif;background:var(--white);color:var(--text);line-height:1.75;font-size:18px;width:100%;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--blue-d)}
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--blush);outline-offset:3px}
+h1,h2,h3{font-family:'Urbanist',system-ui,sans-serif;font-weight:800;line-height:1.1;color:var(--ink);letter-spacing:-.02em}
+.hand{font-family:var(--hand);font-weight:700;color:var(--blue);font-size:1.4rem;letter-spacing:0}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
+.narrow{max-width:780px}
+header{background:var(--white);border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand span{font-family:'Urbanist',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:-.03em}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.93rem}
+nav a:hover{color:var(--blue)}
+.hero{background-color:var(--paper);background-image:radial-gradient(#cfcbbd 1.3px,transparent 1.3px);background-size:26px 26px;padding:70px 0 80px;border-bottom:2px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.7rem);margin-bottom:16px}
+.hero h1 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--blush) 62%)}
+.hero p{color:var(--muted);font-size:1.14rem;max-width:520px;margin-bottom:26px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:15px 32px;border-radius:12px;font-weight:700;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--blush);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--blush)}
+.forms{width:100%;max-width:460px;margin:0 auto;display:block}
+section{padding:80px 0}
+.paper{background:var(--paper)}
+.sec-head{max-width:720px;margin-bottom:42px}
+.sec-head h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-bottom:10px}
+.sec-head p{color:var(--muted)}
+.intro{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.intro h2{font-size:clamp(2rem,3.4vw,2.8rem)}
+.intro p{margin-bottom:18px;color:var(--muted)}
+.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sh{background:var(--white);border:2px solid var(--ink);border-radius:var(--r);padding:22px 20px 24px;text-align:center}
+.sh svg{width:100%;height:120px;margin-bottom:10px}
+.sh h3{font-size:1.25rem;margin-bottom:4px}
+.sh p{font-size:.93rem;color:var(--muted);line-height:1.58}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.split.flip .pic{order:2}
+.pic{border-radius:var(--r);overflow:hidden;background:#d9d5c7;border:2px solid var(--ink)}
+.pic img{width:100%;height:100%;min-height:430px;object-fit:cover}
+.split h2{font-size:clamp(1.9rem,3.2vw,2.6rem);margin-bottom:14px}
+.split p{color:var(--muted);margin-bottom:16px}
+.light{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.sphere{background:var(--white);border:2px solid var(--ink);border-radius:var(--r);padding:20px}
+.sphere svg{width:100%;height:auto;display:block}
+.parts{list-style:none;counter-reset:p}
+.parts li{counter-increment:p;position:relative;padding:12px 0 12px 54px;border-bottom:1px dashed #cfcbbd}
+.parts li::before{content:counter(p);position:absolute;left:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.parts b{display:block;color:var(--ink)}
+.parts span{color:var(--muted);font-size:.97rem}
+.persp{background:var(--white);border:2px solid var(--ink);border-radius:var(--r);padding:20px}
+.persp svg{width:100%;height:auto;display:block}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 56px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:10px;background:var(--blush);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink)}
+.steps h3{font-size:1.2rem;margin-bottom:2px}
+.steps p{color:var(--muted);font-size:.98rem;margin:0}
+.tbl-wrap{overflow-x:auto;border:2px solid var(--ink);border-radius:var(--r);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:15px 20px;border-bottom:1px solid var(--line);font-size:.96rem;vertical-align:top}
+th{background:var(--ink);color:#fff;font-weight:700}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:800;color:var(--blue-d)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.dy{background:var(--white);border:2px solid var(--ink);border-radius:12px;padding:16px 8px;text-align:center}
+.dy b{display:block;font-family:var(--hand);font-size:1.5rem;color:var(--blue);line-height:1}
+.dy span{display:block;font-size:.84rem;color:var(--muted);line-height:1.4;margin-top:4px}
+.dy.rest{background:var(--blush)}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.mist div{padding:18px 0 18px 42px;border-bottom:1px dashed #cfcbbd;position:relative}
+.mist div::before{content:"";position:absolute;left:4px;top:29px;width:15px;height:15px;border:3px solid var(--blue);border-radius:50%}
+.mist h3{font-size:1.18rem;margin-bottom:2px}
+.mist p{color:var(--muted);font-size:.97rem;margin:0}
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.gal figure{margin:0}
+.gal .ph{border-radius:var(--r);overflow:hidden;background:#d9d5c7;border:2px solid var(--ink)}
+.gal img{width:100%;height:260px;object-fit:cover}
+.gal figcaption{font-family:var(--hand);font-size:1.25rem;color:var(--muted);padding-top:6px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:800;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:20px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--blue)}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:12px;color:var(--muted)}
+.ad-slot{width:100%;max-width:1200px;margin:0 auto;padding:30px 28px;min-height:120px;text-align:center}
+.disclaimer{background:var(--paper);border:2px solid var(--ink);border-left:8px solid var(--blush);border-radius:var(--r);padding:28px 32px}
+.disclaimer h3{font-size:1.4rem;margin-bottom:10px}
+.disclaimer p{color:var(--muted);font-size:.96rem;margin-bottom:10px}
+footer{background:var(--ink);color:#B1B3BB;padding:56px 0 32px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:32px}
+footer .brand,footer .brand span{color:#fff}
+.foot p{max-width:420px;font-size:.96rem;margin-top:14px}
+.foot ul{list-style:none}
+.foot li{margin-bottom:10px}
+.foot a{color:#fff;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.copy{border-top:1px solid rgba(255,255,255,.16);padding-top:20px;font-size:.88rem}
+@media(max-width:960px){
+nav{display:none}
+.hero-grid,.intro,.split,.light{grid-template-columns:1fr;gap:34px}
+.forms{max-width:320px}
+.split.flip .pic{order:0}
+.shapes{grid-template-columns:1fr 1fr}
+.week{grid-template-columns:repeat(4,1fr)}
+.mist,.gal{grid-template-columns:1fr}
+.gal img{height:230px}
+.pic img{min-height:280px}
+section{padding:54px 0}
+}
+@media(max-width:560px){.shapes{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Sketchora home">
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#26282E"/><path d="M10 30l2-7 14-14 5 5-14 14z" fill="#F4B6C2"/><path d="M10 30l2-7 5 5z" fill="#4C7FD6"/><path d="M24 11l5 5" stroke="#26282E" stroke-width="2"/></svg>
+      <span>Sketchora</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#shapes">Shapes</a></li>
+        <li><a href="#light">Light &amp; shadow</a></li>
+        <li><a href="#perspective">Perspective</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hand">for beginners &amp; returners</span>
+      <h1>Pick up a pencil. <u>Draw what you see.</u></h1>
+      <p>Sketchora is an independent reading space about learning to draw. We explain how to see simple shapes, shade a form, understand perspective and build a relaxed daily sketching habit, with plain words and simple exercises.</p>
+      <a class="btn" href="#about">Open the sketchbook</a>
+    </div>
+    <svg class="forms" viewBox="0 0 460 380" role="img" aria-label="Hand-drawn style sphere, cube and cylinder">
+      <g fill="none" stroke="#26282E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="130" cy="140" r="78" fill="#fff"/>
+        <path d="M90 110c14-22 44-28 64-18" stroke="#4C7FD6" stroke-width="6" opacity=".6"/>
+        <path d="M250 80l90-30 80 34-90 34z" fill="#fff"/>
+        <path d="M250 80v110l80 36V118M420 84v110l-90 32" fill="#fff"/>
+        <path d="M250 80l80 38 90-34" />
+        <path d="M330 118v108" stroke-dasharray="1 7"/>
+        <ellipse cx="160" cy="300" rx="62" ry="20" fill="#fff"/>
+        <path d="M98 300v52c0 11 28 20 62 20s62-9 62-20v-52" fill="#fff"/>
+        <path d="M98 352c0 11 28 20 62 20s62-9 62-20" />
+        <path d="M280 330l80-20M300 355l90-24" stroke="#F4B6C2" stroke-width="6" opacity=".8"/>
+      </g>
+      <path d="M268 140l62 28v50l-62-26z" fill="#E7E5DC" opacity=".8"/>
+      <path d="M330 168l78-30v50l-78 30z" fill="#CFCCBF" opacity=".8"/>
+    </svg>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap intro">
+    <h2>Why Sketchora exists</h2>
+    <div>
+      <p>Many people say, “I can't even draw a straight line.” Almost nobody who says that has ever been shown how drawing actually works. It is not a mysterious gift. It is a skill of looking carefully and breaking what you see into simple, drawable pieces.</p>
+      <p>Sketchora was created to make those first steps friendly. Each section explains one idea in everyday language, with a small exercise you can try with nothing more than a pencil and paper.</p>
+      <p>We do not sell art supplies, courses or classes, and we do not offer professional art instruction. We share general ideas so that you can enjoy drawing at your own pace.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ad-slot">
+  <!-- Google ad unit 1: paste your ad code here -->
+  <!--
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
+</div>
+
+<section id="shapes" class="paper" style="padding-top:56px">
+  <div class="wrap">
+    <div class="sec-head"><span class="hand">lesson one</span><h2>Everything starts as a simple shape</h2><p>Look at any object and you will find a circle, a box, a cone or a cylinder hiding inside it. Draw those first and the details follow.</p></div>
+    <div class="shapes">
+      <div class="sh"><svg viewBox="0 0 160 120"><circle cx="50" cy="60" r="34" fill="none" stroke="#26282E" stroke-width="3"/><circle cx="116" cy="60" r="34" fill="#E7E5DC" stroke="#26282E" stroke-width="3"/><path d="M100 46c8-8 20-8 26-2" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><h3>Circle &rarr; Sphere</h3><p>Balls, fruit, heads. Add shading to turn flat into round.</p></div>
+      <div class="sh"><svg viewBox="0 0 160 120"><rect x="14" y="30" width="60" height="60" fill="none" stroke="#26282E" stroke-width="3"/><path d="M100 50l30-14 24 14v44l-30 14-24-14z M100 50l30 14 24-14M130 64v44" fill="#E7E5DC" stroke="#26282E" stroke-width="3" stroke-linejoin="round"/></svg><h3>Square &rarr; Cube</h3><p>Boxes, books, buildings. Lines that meet at corners.</p></div>
+      <div class="sh"><svg viewBox="0 0 160 120"><path d="M20 96L50 20l30 76z" fill="none" stroke="#26282E" stroke-width="3" stroke-linejoin="round"/><path d="M96 98l30-78 30 78c-14 10-46 10-60 0z" fill="#E7E5DC" stroke="#26282E" stroke-width="3" stroke-linejoin="round"/></svg><h3>Triangle &rarr; Cone</h3><p>Roofs, trees, ice-cream cones, tents.</p></div>
+      <div class="sh"><svg viewBox="0 0 160 120"><rect x="16" y="30" width="48" height="64" fill="none" stroke="#26282E" stroke-width="3"/><path d="M96 38v52c0 9 14 14 28 14s28-5 28-14V38" fill="#E7E5DC" stroke="#26282E" stroke-width="3"/><ellipse cx="124" cy="38" rx="28" ry="10" fill="#fff" stroke="#26282E" stroke-width="3"/></svg><h3>Rectangle &rarr; Cylinder</h3><p>Cups, bottles, tree trunks and tins.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="pic"><img src="https://images.unsplash.com/photo-1456086272160-b28b0645b729?auto=format&fit=crop&w=900&q=80" alt="Hand sketching with a pencil in a notebook" loading="lazy"></div>
+    <div>
+      <h2>Learn to see before you draw</h2>
+      <p>The biggest obstacle for beginners is not their hands but their assumptions. We draw what we think an eye or a house looks like, not what is actually in front of us. Slowing down and observing is the real skill.</p>
+      <p>Try this: draw an object without looking at your paper much, following its outline with your eyes and moving the pencil slowly at the same pace. It will look odd, but it trains the habit of looking closely.</p>
+      <p>Compare sizes and angles as you go. How wide is it compared with how tall? Where does the edge slope? These simple questions make drawings more accurate than any trick.</p>
+    </div>
+  </div>
+</section>
+
+<section id="light" class="paper">
+  <div class="wrap">
+    <div class="sec-head"><span class="hand">lesson two</span><h2>Light and shadow make shapes solid</h2><p>A flat circle becomes a sphere when you show where the light hits and where it does not.</p></div>
+    <div class="light">
+      <div class="sphere">
+        <svg viewBox="0 0 420 340" role="img" aria-label="Sphere with five labelled tones: highlight, light, core shadow, reflected light and cast shadow">
+          <defs><radialGradient id="g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#d9d9d4"/><stop offset=".75" stop-color="#6d6e73"/><stop offset="1" stop-color="#8f9096"/></radialGradient></defs>
+          <ellipse cx="230" cy="288" rx="120" ry="20" fill="#26282E" opacity=".28"/>
+          <circle cx="170" cy="150" r="110" fill="url(#g)" stroke="#26282E" stroke-width="3"/>
+          <g font-family="Urbanist,sans-serif" font-size="15" font-weight="700" fill="#26282E">
+            <circle cx="125" cy="100" r="5" fill="#4C7FD6"/><text x="300" y="52">1 Highlight</text><path d="M295 48L135 98" stroke="#4C7FD6" stroke-width="1.5"/>
+            <text x="320" y="110">2 Light</text><path d="M315 106L195 130" stroke="#4C7FD6" stroke-width="1.5"/>
+            <text x="330" y="190">3 Core shadow</text><path d="M326 186L225 190" stroke="#4C7FD6" stroke-width="1.5"/>
+            <text x="320" y="248">4 Reflected light</text><path d="M316 244L240 232" stroke="#4C7FD6" stroke-width="1.5"/>
+            <text x="270" y="326">5 Cast shadow</text>
+          </g>
+        </svg>
+      </div>
+      <ol class="parts">
+        <li><b>Highlight</b><span>The brightest spot where light hits directly. Often left as plain paper.</span></li>
+        <li><b>Light area</b><span>The surface facing the light, softly shaded.</span></li>
+        <li><b>Core shadow</b><span>The darkest band on the object, where it turns away from the light.</span></li>
+        <li><b>Reflected light</b><span>A little glow near the edge, bounced back from nearby surfaces.</span></li>
+        <li><b>Cast shadow</b><span>The shadow on the ground that anchors the object in place.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="perspective">
+  <div class="wrap">
+    <div class="sec-head"><span class="hand">lesson three</span><h2>Perspective: making things look far or near</h2><p>Parallel lines appear to meet in the distance. That one idea gives drawings depth.</p></div>
+    <div class="light">
+      <div class="persp">
+        <svg viewBox="0 0 440 300" role="img" aria-label="One-point perspective with a horizon line, a vanishing point and a box">
+          <rect width="440" height="300" fill="#FBFAF6"/>
+          <path d="M0 150H440" stroke="#4C7FD6" stroke-width="2.5" stroke-dasharray="8 6"/>
+          <circle cx="220" cy="150" r="6" fill="#4C7FD6"/>
+          <g stroke="#cfcbbd" stroke-width="1.5"><path d="M220 150L40 40M220 150L40 260M220 150L400 40M220 150L400 260"/></g>
+          <g fill="none" stroke="#26282E" stroke-width="3" stroke-linejoin="round"><rect x="90" y="90" width="130" height="120" fill="#fff"/><path d="M90 90L148 111M220 90L173 111M90 210L148 192M220 210L173 192" stroke="#26282E"/><rect x="148" y="111" width="25" height="81" fill="#E7E5DC"/></g>
+          <text x="232" y="140" font-family="Urbanist,sans-serif" font-size="14" font-weight="700" fill="#3562B3">Vanishing point</text>
+          <text x="12" y="142" font-family="Urbanist,sans-serif" font-size="14" font-weight="700" fill="#3562B3">Horizon line</text>
+        </svg>
+      </div>
+      <ol class="steps">
+        <li><h3>Draw a horizon line</h3><p>This is your eye level. Everything above it is seen from below, everything below it from above.</p></li>
+        <li><h3>Mark a vanishing point</h3><p>Place a dot on the horizon where all receding lines will meet.</p></li>
+        <li><h3>Draw the front face of a box</h3><p>A simple square or rectangle facing you.</p></li>
+        <li><h3>Connect its corners to the dot</h3><p>Light guide lines show where the sides will go.</p></li>
+        <li><h3>Close the back edges</h3><p>Draw the back face between the guide lines and erase what you do not need.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="wrap">
+    <div class="sec-head"><h2>Tools, in plain terms</h2><p>You need very little to begin. These are general kinds of tools and what they do.</p></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Tool</th><th>What it does</th><th>Good habit</th></tr></thead>
+        <tbody>
+          <tr><td>Pencils (H, HB, B)</td><td>Harder “H” leads draw light lines, softer “B” leads draw darker, smoother lines</td><td>Start with an HB and one softer B pencil</td></tr>
+          <tr><td>Sketchbook or paper</td><td>A place to practise freely without pressure</td><td>Use the cheapest paper you do not mind filling</td></tr>
+          <tr><td>Eraser</td><td>Lifts graphite and cleans highlights</td><td>Erase gently and keep the pencil lines light early on</td></tr>
+          <tr><td>Pen or fineliner</td><td>Makes bold, permanent lines</td><td>Try quick line drawings to stay loose</td></tr>
+          <tr><td>Colour (pencils or watercolour)</td><td>Adds mood and depth</td><td>Learn light and dark with a pencil first</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="hand">lesson four</span><h2>Ten minutes a day is plenty</h2><p>Short, regular practice beats rare long sessions. A sample week to try.</p></div>
+    <div class="week">
+      <div class="dy"><b>Mon</b><span>Simple shapes</span></div>
+      <div class="dy"><b>Tue</b><span>Shade a sphere</span></div>
+      <div class="dy"><b>Wed</b><span>Draw a cup</span></div>
+      <div class="dy"><b>Thu</b><span>Perspective box</span></div>
+      <div class="dy"><b>Fri</b><span>Quick pen sketch</span></div>
+      <div class="dy"><b>Sat</b><span>Draw outdoors</span></div>
+      <div class="dy rest"><b>Sun</b><span>Look at art and rest</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="wrap split flip">
+    <div class="pic"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80" alt="Art supplies and sketches laid out on a table" loading="lazy"></div>
+    <div>
+      <h2>Be kind to your early drawings</h2>
+      <p>Every artist has a drawer or notebook full of awkward early sketches. They are not failures; they are the visible record of learning. Keep them, date them and look back after a few months.</p>
+      <p>Draw things you enjoy: a favourite mug, a plant, your hand, the view from a window. Enjoyment is what keeps the habit alive long enough for skills to grow.</p>
+      <p>Skip comparing yourself to polished work online, which often hides years of practice. Compare only with your own earlier pages, and you will see steady progress.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Common beginner stumbling blocks</h2></div>
+    <div class="mist">
+      <div><h3>Pressing too hard too soon</h3><p>Begin with light lines you can adjust, and darken only when you are sure.</p></div>
+      <div><h3>Starting with details</h3><p>Block in big shapes first, then add eyes, patterns and textures.</p></div>
+      <div><h3>Drawing from memory only</h3><p>Look at real objects or photos as often as you can.</p></div>
+      <div><h3>Throwing pages away</h3><p>Keep them. They show your progress and lessons learned.</p></div>
+      <div><h3>Expecting perfection</h3><p>Drawing is a skill, and skills grow through gentle repetition.</p></div>
+      <div><h3>Skipping rest for your hand and eyes</h3><p>Take short breaks, stretch and sit comfortably while you draw.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="wrap">
+    <div class="sec-head"><h2>Inspiration corner</h2></div>
+    <div class="gal">
+      <figure><div class="ph"><img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=900&q=80" alt="Open sketchbook with pencil drawings" loading="lazy"></div><figcaption>a sketchbook is a safe place to try</figcaption></figure>
+      <figure><div class="ph"><img src="https://images.unsplash.com/photo-1531685250784-7569952593d2?auto=format&fit=crop&w=700&q=80" alt="Watercolour paints and a brush" loading="lazy"></div><figcaption>colour comes later</figcaption></figure>
+      <figure><div class="ph"><img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=700&q=80" alt="Painter's palette with bright colours" loading="lazy"></div><figcaption>every artist started somewhere</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="ad-slot">
+  <!-- Google ad unit 2: paste your ad code here -->
+  <!--
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
+</div>
+
+<section id="faq">
+  <div class="wrap narrow">
+    <div class="sec-head"><h2>Common questions</h2></div>
+    <details><summary>Does Sketchora sell art supplies or classes?</summary><p>No. Sketchora is an informational website. We do not sell art supplies, courses, classes or any other products or services, and we do not provide professional art instruction.</p></details>
+    <details><summary>Do I need talent to learn drawing?</summary><p>No. Drawing is mostly a skill of observation and practice. Most people improve noticeably with regular, relaxed effort.</p></details>
+    <details><summary>What should I draw first?</summary><p>Start with simple everyday objects, such as a cup, a fruit or a box. They teach shapes, light and proportion without too much detail.</p></details>
+    <details><summary>How long until I see improvement?</summary><p>Many people notice changes within a few weeks of regular practice. Progress varies, so compare with your own earlier work.</p></details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap narrow">
+    <div class="disclaimer" role="note">
+      <h3>Disclaimer</h3>
+      <p>The content on Sketchora is provided for general informational and educational purposes only. It reflects common ideas about learning to draw and is not professional art instruction, career or educational advice. Progress and results differ between people.</p>
+      <p>Diagrams and exercises are simplified for illustration. Please use art materials according to their instructions, work in a well-ventilated space where needed and keep sharp tools away from children. Images are used for illustration only and do not represent or endorse any specific product, brand, artist or service.</p>
+      <p>Sketchora does not sell products or services and makes no guarantees about results from applying the ideas shared here. Any decision you make is your own responsibility. Third-party advertising may appear on this site, and we are not responsible for the content of external advertisers.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" aria-label="Sketchora home">
+          <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M10 30l2-7 14-14 5 5-14 14z" fill="#F4B6C2"/><path d="M10 30l2-7 5 5z" fill="#4C7FD6"/><path d="M24 11l5 5" stroke="#26282E" stroke-width="2"/></svg>
+          <span>Sketchora</span>
+        </a>
+        <p>An independent reading space about learning to draw, from simple shapes to light, shadow and perspective.</p>
+      </div>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+    <div class="copy">&copy; 2026 Sketchora. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
